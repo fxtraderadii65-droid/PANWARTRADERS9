@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PANWAR TRADERS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+GLOBAL
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECT */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top left,#2f6bff33,transparent 30%),
+radial-gradient(circle at bottom right,#d4af3730,transparent 30%);
+z-index:-2;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(15px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+background:linear-gradient(to right,#fff,#d4af37);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#d4af37;
+}
+
+/* =========================
+HERO SECTION
+========================= */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 8%;
+position:relative;
+overflow:hidden;
+}
+
+.glow{
+position:absolute;
+width:500px;
+height:500px;
+background:#2f6bff33;
+filter:blur(120px);
+border-radius:50%;
+top:-100px;
+left:-100px;
+}
+
+.glow2{
+position:absolute;
+width:400px;
+height:400px;
+background:#d4af3730;
+filter:blur(120px);
+border-radius:50%;
+bottom:-100px;
+right:-100px;
+}
+
+.hero-content{
+max-width:1000px;
+position:relative;
+z-index:10;
+}
+
+.hero h1{
+font-size:90px;
+line-height:1.1;
+font-weight:900;
+margin-bottom:25px;
+background:linear-gradient(to right,#ffffff,#d4af37);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:22px;
+color:#d0d0d0;
+line-height:1.8;
+margin-bottom:40px;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* BUTTON */
+
+.btn{
+padding:18px 40px;
+border-radius:60px;
+font-weight:700;
+text-decoration:none;
+transition:0.4s;
+display:inline-block;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,#d4af37,#f7d774);
+color:black;
+box-shadow:0 0 25px rgba(212,175,55,0.4);
+}
+
+.btn-primary:hover{
+transform:translateY(-5px);
+box-shadow:0 0 40px rgba(212,175,55,0.8);
+}
+
+.btn-secondary{
+border:1px solid rgba(255,255,255,0.1);
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+color:white;
+}
+
+.btn-secondary:hover{
+border-color:#2f6bff;
+box-shadow:0 0 20px #2f6bff66;
+}
+
+/* BADGES */
+
+.badges{
+margin-top:60px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.badge{
+padding:15px 25px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+}
+
+/* =========================
+SECTIONS
+========================= */
+
+section{
+padding:120px 8%;
+}
+
+.section-title{
+font-size:60px;
+text-align:center;
+margin-bottom:70px;
+font-weight:800;
+background:linear-gradient(to right,#fff,#d4af37);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* =========================
+GLASS CARD
+========================= */
+
+.glass-card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+padding:40px;
+border-radius:30px;
+backdrop-filter:blur(15px);
+transition:0.4s;
+}
+
+.glass-card:hover{
+transform:translateY(-10px);
+border-color:#d4af37;
+box-shadow:0 0 40px rgba(212,175,55,0.15);
+}
+
+/* =========================
+ABOUT
+========================= */
+
+.about-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+}
+
+/* =========================
+COURSES
+========================= */
+
+.courses{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:35px;
+}
+
+.course-card h3{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.price{
+font-size:50px;
+font-weight:800;
+color:#d4af37;
+margin-bottom:20px;
+}
+
+.course-card ul{
+list-style:none;
+margin-bottom:30px;
+}
+
+.course-card ul li{
+margin-bottom:15px;
+color:#ccc;
+}
+
+/* =========================
+TELEGRAM SECTION
+========================= */
+
+.telegram{
+text-align:center;
+background:linear-gradient(135deg,#07111f,#111);
+border-radius:40px;
+position:relative;
+overflow:hidden;
+}
+
+.telegram h2{
+font-size:60px;
+margin-bottom:25px;
+}
+
+/* =========================
+CONTACT
+========================= */
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+}
+
+input,textarea{
+width:100%;
+padding:18px;
+margin-bottom:20px;
+background:#111;
+border:1px solid rgba(255,255,255,0.08);
+border-radius:15px;
+color:white;
+}
+
+textarea{
+min-height:150px;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+padding:50px 8%;
+text-align:center;
+border-top:1px solid rgba(255,255,255,0.08);
+color:#999;
+}
+
+/* =========================
+ANIMATION
+========================= */
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:50px;
+}
+
+.section-title{
+font-size:38px;
+}
+
+.telegram h2{
+font-size:42px;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">PANWAR TRADERS</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Courses</a></li>
+<li><a href="#">Results</a></li>
+<li><a href="#">Telegram</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<div class="hero-content fade">
+
+<h1>Where Elite Traders Are Built</h1>
+
+<p>
+Master Forex, Crypto & Smart Money Trading with Institutional-Level Education.
+Join India's most luxurious trading ecosystem.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://t.me/fxtraderpanwar" target="_blank" class="btn btn-primary">
+Enter The Academy
+</a>
+
+<a href="https://t.me/fxtraderpanwar" target="_blank" class="btn btn-secondary">
+Join VIP Telegram
+</a>
+
+</div>
+
+<div class="badges">
+
+<div class="badge">50K+ Traders</div>
+
+<div class="badge">7-Figure Community</div>
+
+<div class="badge">Institutional Strategies</div>
+
+<div class="badge">Live Mentorship</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section>
+
+<h2 class="section-title fade">Elite Trading Ecosystem</h2>
+
+<div class="about-grid">
+
+<div class="glass-card fade">
+
+<h3>Smart Money Concepts</h3>
+
+<p>
+Learn institutional-level strategies used by hedge funds and professional traders.
+</p>
+
+</div>
+
+<div class="glass-card fade">
+
+<h3>Live Market Sessions</h3>
+
+<p>
+Experience real-time mentorship with advanced market analysis and live setups.
+</p>
+
+</div>
+
+<div class="glass-card fade">
+
+<h3>Risk Management</h3>
+
+<p>
+Master elite trading psychology and capital protection systems.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COURSES -->
+
+<section>
+
+<h2 class="section-title fade">Premium Courses</h2>
+
+<div class="courses">
+
+<div class="glass-card course-card fade">
+
+<h3>Forex Mastery</h3>
+
+<div class="price">₹4,999</div>
+
+<ul>
+<li>Institutional Concepts</li>
+<li>Daily Live Classes</li>
+<li>VIP Telegram Access</li>
+<li>Private Mentorship</li>
+</ul>
+
+<a href="https://t.me/fxtraderpanwar" target="_blank" class="btn btn-primary">
+Enroll Now
+</a>
+
+</div>
+
+<div class="glass-card course-card fade">
+
+<h3>Price Action Elite</h3>
+
+<div class="price">₹7,999</div>
+
+<ul>
+<li>Liquidity Concepts</li>
+<li>Advanced Entries</li>
+<li>Trade Psychology</li>
+<li>Community Access</li>
+</ul>
+
+<a href="https://t.me/fxtraderpanwar" target="_blank" class="btn btn-primary">
+Join Program
+</a>
+
+</div>
+
+<div class="glass-card course-card fade">
+
+<h3>VIP Mentorship</h3>
+
+<div class="price">₹14,999</div>
+
+<ul>
+<li>1-on-1 Guidance</li>
+<li>Daily Setups</li>
+<li>VIP Community</li>
+<li>Institutional Trading</li>
+</ul>
+
+<a href="https://t.me/fxtraderpanwar" target="_blank" class="btn btn-primary">
+Become VIP
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TELEGRAM -->
+
+<section>
+
+<div class="telegram glass-card fade">
+
+<h2>Join The Inner Circle of Traders</h2>
+
+<p style="font-size:20px;color:#ccc;margin-bottom:40px;">
+Get daily setups, market analysis and premium mentorship access.
+</p>
+
+<a href="https://t.me/fxtraderpanwar" target="_blank" class="btn btn-primary">
+Join Telegram
+</a>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section>
+
+<h2 class="section-title fade">Contact Us</h2>
+
+<div class="contact-grid">
+
+<div class="glass-card fade">
+
+<h3 style="margin-bottom:30px;">Get In Touch</h3>
+
+<p style="margin-bottom:20px;">
+📞 Contact : 9351491159
+</p>
+
+<p style="margin-bottom:20px;">
+📲 Telegram : @fxtraderpanwar
+</p>
+
+<p>
+🔥 PANWAR TRADERS VIP COMMUNITY
+</p>
+
+</div>
+
+<div class="glass-card fade">
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<a href="https://t.me/fxtraderpanwar" target="_blank" class="btn btn-primary">
+Send Message
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 PANWAR TRADERS — All Rights Reserved.
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* SCROLL ANIMATION */
+
+const fades = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll',()=>{
+
+fades.forEach(el=>{
+
+const top = el.getBoundingClientRect().top;
+
+if(top < window.innerHeight - 100){
+
+el.classList.add('show');
+
+}
+
+});
+
+});
+
+/* AUTO SHOW HERO */
+
+document.querySelector('.fade').classList.add('show');
+
+</script>
+
+</body>
+</html>
